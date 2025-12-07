@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+
+@layer base {
+    :root {
+        --background: 222 47% 11%;
+        --foreground: 210 40% 98%;
+
+        --card: 222 47% 11%;
+        --card-foreground: 210 40% 98%;
+
+        --popover: 222 47% 15%;
+        --popover-foreground: 210 40% 98%;
+
+        --primary: 217 91% 60%;
+        --primary-foreground: 222 47% 11%;
+
+        --secondary: 217 32% 17%;
+        --secondary-foreground: 210 40% 98%;
+
+        --muted: 217 32% 17%;
+        --muted-foreground: 215 20% 65%;
+
+        --accent: 217 32% 17%;
+        --accent-foreground: 210 40% 98%;
+
+        --destructive: 0 84% 60%;
+        --destructive-foreground: 210 40% 98%;
+
+        --border: 217 32% 17%;
+        --input: 217 32% 17%;
+        --ring: 217 91% 60%;
+
+        --radius: 0.5rem;
+    }
+}
+
+@layer base {
+    * {
+        @apply border-dark-700;
+    }
+
+    body {
+        @apply bg-dark-950 text-white;
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    h5,
+    h6 {
+        @apply font-semibold tracking-tight;
+    }
+
+    h1 {
+        @apply text-4xl lg:text-5xl;
+    }
+
+    h2 {
+        @apply text-3xl lg:text-4xl;
+    }
+
+    h3 {
+        @apply text-2xl lg:text-3xl;
+    }
+}
+
+@layer components {
+
+    /* Glass morphism effect */
+    .glass {
+        @apply bg-white/5 backdrop-blur-md border border-white/10;
+    }
+
+    .glass-hover {
+        @apply glass hover:bg-white/10 transition-all duration-300;
+    }
+
+    /* Card styles */
+    .card {
+        @apply glass rounded-xl p-6 shadow-glass;
+    }
+
+    .card-hover {
+        @apply card hover:shadow-glow hover:scale-[1.02] transition-all duration-300;
+    }
+
+    /* Button styles */
+    .btn {
+        @apply px-4 py-2 rounded-lg font-medium transition-all duration-200;
+    }
+
+    .btn-primary {
+        @apply btn bg-primary-600 text-white hover:bg-primary-700 active:scale-95;
+    }
+
+    .btn-secondary {
+        @apply btn glass-hover;
+    }
+
+    .btn-ghost {
+        @apply btn hover:bg-white/5;
+    }
+
+    /* Input styles */
+    .input {
+        @apply w-full px-4 py-2 rounded-lg glass border-white/10 focus:border-primary-500 focus:ring-2 focus:ring-primary-500/20 transition-all duration-200 outline-none;
+    }
+
+    /* Gradient text */
+    .gradient-text {
+        @apply bg-gradient-to-r from-primary-400 to-primary-600 bg-clip-text text-transparent;
+    }
+
+    /* Scrollbar */
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(59, 130, 246, 0.3) transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+        background: rgba(59, 130, 246, 0.3);
+        border-radius: 3px;
+    }
+
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+        background: rgba(59, 130, 246, 0.5);
+    }
+
+    /* Loading skeleton */
+    .skeleton {
+        @apply animate-pulse bg-white/5 rounded;
+    }
+
+    /* Shimmer effect */
+    .shimmer {
+        background: linear-gradient(90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.05) 50%,
+                rgba(255, 255, 255, 0) 100%);
+        background-size: 200% 100%;
+        animation: shimmer 2s infinite;
+    }
+
+    /* Chart container */
+    .chart-container {
+        @apply w-full h-full min-h-[300px] relative;
+    }
+
+    /* Tooltip */
+    .tooltip {
+        @apply glass px-3 py-2 rounded-lg text-sm shadow-lg;
+    }
+
+    /* Badge */
+    .badge {
+        @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+    }
+
+    .badge-success {
+        @apply badge bg-success-500/10 text-success-500 border border-success-500/20;
+    }
+
+    .badge-warning {
+        @apply badge bg-warning-500/10 text-warning-500 border border-warning-500/20;
+    }
+
+    .badge-error {
+        @apply badge bg-error-500/10 text-error-500 border border-error-500/20;
+    }
+
+    .badge-info {
+        @apply badge bg-primary-500/10 text-primary-500 border border-primary-500/20;
+    }
+}
+
+@layer utilities {
+
+    /* Text utilities */
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    /* Animation delays */
+    .animation-delay-100 {
+        animation-delay: 100ms;
+    }
+
+    .animation-delay-200 {
+        animation-delay: 200ms;
+    }
+
+    .animation-delay-300 {
+        animation-delay: 300ms;
+    }
+
+    /* Hide scrollbar */
+    .no-scrollbar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+}
+
+/* Custom animations */
+@keyframes shimmer {
+    0% {
+        background-position: -1000px 0;
+    }
+
+    100% {
+        background-position: 1000px 0;
+    }
+}
+
+/* Chart tooltip styles */
+.recharts-tooltip-wrapper {
+    @apply glass rounded-lg shadow-lg !important;
+}
+
+.recharts-default-tooltip {
+    @apply glass border-white/10 !important;
+}
+
+/* D3 chart styles */
+.d3-tooltip {
+    @apply glass px-3 py-2 rounded-lg text-sm shadow-lg pointer-events-none;
+}
+
+.d3-axis text {
+    @apply text-dark-400 text-xs;
+}
+
+.d3-axis line,
+.d3-axis path {
+    @apply stroke-dark-700;
+}
+
+/* Loading spinner */
+.spinner {
+    border: 2px solid rgba(59, 130, 246, 0.1);
+    border-top-color: #3b82f6;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Focus visible */
+.focus-visible:focus-visible {
+    @apply outline-none ring-2 ring-primary-500 ring-offset-2 ring-offset-dark-950;
+}

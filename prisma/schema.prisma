@@ -1,0 +1,270 @@
+// Prisma Schema for Real-Time Dashboard
+// Database: PostgreSQL 16+
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================
+// USER MANAGEMENT & AUTHENTICATION
+// ============================================
+
+enum UserRole {
+  ADMIN
+  ANALYST
+  VIEWER
+}
+
+enum UserStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model User {
+  id            String      @id @default(cuid())
+  email         String      @unique
+  passwordHash  String      @map("password_hash")
+  firstName     String?     @map("first_name")
+  lastName      String?     @map("last_name")
+  role          UserRole    @default(VIEWER)
+  status        UserStatus  @default(ACTIVE)
+  avatar        String?
+  
+  // Timestamps
+  createdAt     DateTime    @default(now()) @map("created_at")
+  updatedAt     DateTime    @updatedAt @map("updated_at")
+  lastLoginAt   DateTime?   @map("last_login_at")
+  
+  // Relations
+  dashboards    Dashboard[]
+  activityLogs  ActivityLog[]
+  sessions      Session[]
+  
+  @@map("users")
+  @@index([email])
+  @@index([role])
+}
+
+model Session {
+  id            String   @id @default(cuid())
+  userId        String   @map("user_id")
+  token         String   @unique
+  refreshToken  String?  @unique @map("refresh_token")
+  expiresAt     DateTime @map("expires_at")
+  ipAddress     String?  @map("ip_address")
+  userAgent     String?  @map("user_agent")
+  
+  createdAt     DateTime @default(now()) @map("created_at")
+  
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("sessions")
+  @@index([userId])
+  @@index([token])
+}
+
+// ============================================
+// DASHBOARD & DATA SOURCES
+// ============================================
+
+model Dashboard {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  userId      String   @map("user_id")
+  isPublic    Boolean  @default(false) @map("is_public")
+  layout      Json?    // Stores grid layout configuration
+  config      Json?    // Dashboard-specific settings
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  widgets     Widget[]
+  
+  @@map("dashboards")
+  @@index([userId])
+}
+
+enum WidgetType {
+  LINE_CHART
+  BAR_CHART
+  PIE_CHART
+  AREA_CHART
+  SCATTER_CHART
+  HEATMAP
+  SANKEY
+  FORCE_GRAPH
+  TABLE
+  METRIC_CARD
+}
+
+model Widget {
+  id          String     @id @default(cuid())
+  dashboardId String     @map("dashboard_id")
+  type        WidgetType
+  title       String
+  config      Json       // Chart-specific configuration
+  dataQuery   Json       @map("data_query") // Query parameters
+  position    Json       // Grid position {x, y, w, h}
+  
+  createdAt   DateTime   @default(now()) @map("created_at")
+  updatedAt   DateTime   @updatedAt @map("updated_at")
+  
+  dashboard   Dashboard  @relation(fields: [dashboardId], references: [id], onDelete: Cascade)
+  
+  @@map("widgets")
+  @@index([dashboardId])
+}
+
+model DataSource {
+  id          String   @id @default(cuid())
+  name        String
+  type        String   // 'postgresql', 'api', 'csv', etc.
+  config      Json     // Connection details
+  isActive    Boolean  @default(true) @map("is_active")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  @@map("data_sources")
+}
+
+// ============================================
+// METRICS & TIME-SERIES DATA
+// ============================================
+
+enum MetricCategory {
+  SALES
+  TRAFFIC
+  PERFORMANCE
+  ENGAGEMENT
+  REVENUE
+  CUSTOM
+}
+
+model Metric {
+  id          String         @id @default(cuid())
+  name        String
+  category    MetricCategory @default(CUSTOM)
+  value       Float
+  unit        String?        // 'USD', '%', 'count', etc.
+  metadata    Json?          // Additional context
+  
+  timestamp   DateTime       @default(now())
+  createdAt   DateTime       @default(now()) @map("created_at")
+  
+  @@map("metrics")
+  @@index([category])
+  @@index([timestamp])
+  @@index([name, timestamp])
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  eventType   String   @map("event_type")
+  eventName   String   @map("event_name")
+  userId      String?  @map("user_id")
+  properties  Json?    // Event-specific data
+  
+  timestamp   DateTime @default(now())
+  
+  @@map("events")
+  @@index([eventType])
+  @@index([timestamp])
+  @@index([userId])
+}
+
+// ============================================
+// ANALYTICS & AGGREGATIONS
+// ============================================
+
+model DailyMetric {
+  id          String   @id @default(cuid())
+  metricName  String   @map("metric_name")
+  date        DateTime @db.Date
+  value       Float
+  count       Int      @default(0)
+  min         Float?
+  max         Float?
+  avg         Float?
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  
+  @@unique([metricName, date])
+  @@map("daily_metrics")
+  @@index([metricName])
+  @@index([date])
+}
+
+// ============================================
+// SECURITY & AUDIT
+// ============================================
+
+enum ActivityType {
+  LOGIN
+  LOGOUT
+  CREATE
+  UPDATE
+  DELETE
+  VIEW
+  EXPORT
+}
+
+model ActivityLog {
+  id          String       @id @default(cuid())
+  userId      String       @map("user_id")
+  action      ActivityType
+  resource    String       // 'dashboard', 'widget', 'user', etc.
+  resourceId  String?      @map("resource_id")
+  details     Json?
+  ipAddress   String?      @map("ip_address")
+  userAgent   String?      @map("user_agent")
+  
+  timestamp   DateTime     @default(now())
+  
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("activity_logs")
+  @@index([userId])
+  @@index([action])
+  @@index([timestamp])
+}
+
+model ApiKey {
+  id          String   @id @default(cuid())
+  name        String
+  key         String   @unique
+  permissions Json     // Array of allowed endpoints
+  isActive    Boolean  @default(true) @map("is_active")
+  expiresAt   DateTime? @map("expires_at")
+  lastUsedAt  DateTime? @map("last_used_at")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  
+  @@map("api_keys")
+  @@index([key])
+}
+
+// ============================================
+// CACHING & PERFORMANCE
+// ============================================
+
+model CacheEntry {
+  id          String   @id @default(cuid())
+  key         String   @unique
+  value       Json
+  expiresAt   DateTime @map("expires_at")
+  
+  createdAt   DateTime @default(now()) @map("created_at")
+  
+  @@map("cache_entries")
+  @@index([key])
+  @@index([expiresAt])
+}
