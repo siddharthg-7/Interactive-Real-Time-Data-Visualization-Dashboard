@@ -1,4 +1,4 @@
-# 📊 Interactive Real-Time Data Visualization Dashboard
+#  Interactive Real-Time Data Visualization Dashboard
 
 > **Production-grade analytics platform with real-time streaming, advanced visualizations, and enterprise security**
 
@@ -7,21 +7,21 @@
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-blue)](https://www.postgresql.org/)
 [![License](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-## 🌟 Overview
+##  Overview
 
 A high-performance, real-time data visualization dashboard designed for business analysts, data scientists, and product teams. Features live streaming data, interactive charts, role-based access control, and mobile optimization.
 
-### ✨ Key Features
+###  Key Features
 
-- **🔴 Real-Time Streaming**: WebSocket-based live data updates with automatic failover
-- **📈 Advanced Visualizations**: D3.js custom charts + Recharts library
-- **🔒 Enterprise Security**: JWT authentication, RBAC, SQL injection protection
-- **⚡ Performance Optimized**: Server-side pagination, lazy loading, Redis caching
-- **📱 Mobile-First**: Responsive design, works on low-RAM devices
-- **🎨 Modern UI**: Glassmorphism, dark mode, smooth animations
-- **🔧 Zero Vendor Lock-in**: 100% open-source stack
+- ** Real-Time Streaming**: WebSocket-based live data updates with automatic failover
+- ** Advanced Visualizations**: D3.js custom charts + Recharts library
+- ** Enterprise Security**: JWT authentication, RBAC, SQL injection protection
+- ** Performance Optimized**: Server-side pagination, lazy loading, Redis caching
+- ** Mobile-First**: Responsive design, works on low-RAM devices
+- ** Modern UI**: Glassmorphism, dark mode, smooth animations
+- **Zero Vendor Lock-in**: 100% open-source stack
 
-## 🏗️ Architecture
+##  Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -49,7 +49,7 @@ A high-performance, real-time data visualization dashboard designed for business
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -91,7 +91,7 @@ Visit `http://localhost:3000` to see the dashboard.
 | Analyst | analyst@dashboard.com  | Analyst@123   |
 | Viewer  | viewer@dashboard.com   | Viewer@123    |
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ├── src/
@@ -120,7 +120,7 @@ Visit `http://localhost:3000` to see the dashboard.
 └── tests/                       # Test files
 ```
 
-## 🗄️ Database Schema
+##  Database Schema
 
 ### Core Tables
 
@@ -133,7 +133,7 @@ Visit `http://localhost:3000` to see the dashboard.
 
 See `prisma/schema.prisma` for complete schema.
 
-## 🔐 Authentication Flow
+##  Authentication Flow
 
 ```
 1. User submits credentials → POST /api/auth/login
@@ -144,7 +144,7 @@ See `prisma/schema.prisma` for complete schema.
 6. WebSocket connection → Authenticates via token query param
 ```
 
-## 🌐 API Routes
+##  API Routes
 
 ### Authentication
 - `POST /api/auth/login` - User login
@@ -167,7 +167,7 @@ See `prisma/schema.prisma` for complete schema.
 - `GET /api/admin/logs` - Activity logs
 - `POST /api/admin/users/:id/role` - Update user role
 
-## 📊 Visualization Components
+##  Visualization Components
 
 ### Recharts (Standard Charts)
 - Line Chart - Time-series trends
@@ -188,7 +188,7 @@ See `prisma/schema.prisma` for complete schema.
 - Click-based chart linking
 - Animated transitions
 
-## ⚡ Performance Optimizations
+##  Performance Optimizations
 
 ### Frontend
 - **Code Splitting**: Dynamic imports for charts
@@ -209,7 +209,7 @@ See `prisma/schema.prisma` for complete schema.
 - **Selective Updates**: Only send changed data
 - **Automatic Reconnection**: Failover to polling
 
-## 🔒 Security Implementation
+##  Security Implementation
 
 ### Authentication & Authorization
 - JWT tokens with 24h expiration
@@ -229,7 +229,7 @@ See `prisma/schema.prisma` for complete schema.
 - User session tracking
 - Failed login attempt monitoring
 
-## 📱 Mobile Optimization
+##  Mobile Optimization
 
 - **Responsive Grid**: CSS Grid with breakpoints
 - **Touch Gestures**: Swipe, pinch-to-zoom on charts
@@ -237,7 +237,7 @@ See `prisma/schema.prisma` for complete schema.
 - **Lazy Images**: Intersection Observer API
 - **Service Worker**: Offline capability (PWA)
 
-## 🚢 Deployment
+##  Deployment
 
 ### Vercel (Recommended)
 
@@ -266,7 +266,7 @@ NEXT_PUBLIC_WS_URL=wss://your-domain.com
 npx prisma migrate deploy
 ```
 
-## 🧪 Testing
+##  Testing
 
 ```bash
 # Run unit tests
@@ -282,7 +282,7 @@ npm run test:e2e
 npm run test:coverage
 ```
 
-## 📈 Performance Metrics
+##  Performance Metrics
 
 - **First Contentful Paint**: < 1.2s
 - **Time to Interactive**: < 2.5s
@@ -290,7 +290,7 @@ npm run test:coverage
 - **WebSocket Latency**: < 50ms
 - **API Response Time**: < 200ms (p95)
 
-## 🎨 Design System
+##  Design System
 
 ### Colors
 - Primary: `hsl(222, 47%, 11%)` - Dark Navy
@@ -310,7 +310,7 @@ npm run test:coverage
 - Micro-animations
 - Dark mode by default
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create feature branch (`git checkout -b feature/amazing-feature`)
@@ -318,11 +318,11 @@ npm run test:coverage
 4. Push to branch (`git push origin feature/amazing-feature`)
 5. Open Pull Request
 
-## 📄 License
+##  License
 
 MIT License - see [LICENSE](LICENSE) file
 
-## 🏆 Resume Project Description
+##  Resume Project Description
 
 **Interactive Real-Time Data Visualization Dashboard**
 
